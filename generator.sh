@@ -1,16 +1,21 @@
 #!/bin/bash
 
-# Stała długość hasła
-LENGTH=8
+generate_password() {
 
-# Zestaw znaków do losowania
-CHARS=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
+    # Stała długość hasła
+    LENGTH=$1
 
-PASSWORD=""
+    # Zestaw znaków do losowania
+    CHARS=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
 
-for ((i=0; i<LENGTH; i++)); do
-    INDEX=$(( RANDOM % ${#CHARS} ))
-    PASSWORD="${PASSWORD}${CHARS:$INDEX:1}"
-done
+    PASSWORD=""
 
-echo "Generated password: $PASSWORD"
+    for ((i=0; i<LENGTH; i++)); do
+        INDEX=$(( RANDOM % ${#CHARS} ))
+        PASSWORD="${PASSWORD}${CHARS:$INDEX:1}"
+    done
+
+    echo "Generated password: $PASSWORD"
+}
+
+generate_password 16
